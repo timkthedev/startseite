@@ -46,69 +46,74 @@ function himmel(min) {
   return "nacht";
 }
 
-function platzieren(id, x, y) {
-  $(id).style.setProperty("--x", x + "%");
-  $(id).style.setProperty("--y", y + "%");
-}
-
-// Beleuchteter Teil des Mondes, 0 = Neumond, 0.5 = Vollmond
-function mondZeichnen(datum) {
-  const tage = datum.getTime() / 86400000 - 10962.76;
-  const phase = (((tage % 29.530588) + 29.530588) % 29.530588) / 29.530588;
-  const breite = 40 * Math.abs(Math.cos(2 * Math.PI * phase));
-  const sichel = phase < 0.25 || phase > 0.75;
-  $("mond-licht").setAttribute("d", `M0-40A40 40 0 0 1 0 40A${breite} 40 0 0 ${sichel ? 0 : 1} 0-40z`);
-  $("mond-licht").setAttribute("transform", phase > 0.5 ? "scale(-1 1)" : "");
-}
-
-function landschaftZeichnen(datum) {
-  const min = minuten(datum);
-  document.body.dataset.himmel = himmel(min);
-
-  const tag = (min - sonne.auf) / (sonne.unter - sonne.auf);
-  platzieren("sonne", 55 + 33 * Math.min(1.05, Math.max(-0.05, tag)), 62 - 14 * Math.sin(Math.PI * Math.min(1.1, Math.max(-0.1, tag))));
-
-  const nachtLaenge = 1440 - (sonne.unter - sonne.auf);
-  const nacht = ((min - sonne.unter + 1440) % 1440) / nachtLaenge;
-  platzieren("mond", 55 + 33 * Math.min(1, nacht), 52 - 8 * Math.sin(Math.PI * Math.min(1, nacht)));
-  mondZeichnen(datum);
-}
-
+// Neustart einer CSS-Animation, auch von den Szenen benutzt
 function abspielen(id, klasse) {
   const element = $(id);
   element.classList.remove(klasse);
-  element.getBoundingClientRect(); // Animation neu starten
+  element.getBoundingClientRect();
   element.classList.add(klasse);
 }
+
+// ---------- Szene: Cartoon, realistisch oder Pixel-Art (Ordner "stile") ----------
+let stil = "cartoon";
+let wetterArt = "klar";
+
+function szeneZeichnen(datum) {
+  const min = minuten(datum);
+  const tagLaenge = sonne.unter - sonne.auf;
+  // Mondphase: 0 = Neumond, 0.5 = Vollmond
+  const mondtage = (datum.getTime() / 86400000 - 10962.76) % 29.530588;
+  const lage = {
+    himmel: himmel(min),
+    wetter: wetterArt,
+    tag: (min - sonne.auf) / tagLaenge, // 0 = Sonnenaufgang, 1 = Sonnenuntergang
+    nacht: Math.min(1, ((min - sonne.unter + 1440) % 1440) / (1440 - tagLaenge)),
+    phase: mondtage / 29.530588,
+  };
+  document.body.dataset.himmel = lage.himmel;
+  document.body.dataset.wetter = lage.wetter;
+  SZENEN[stil].zeichnen(lage);
+}
+
+function stilWaehlen(neu) {
+  if (!SZENEN[neu]) neu = "cartoon";
+  SZENEN[stil].stop();
+  document.body.dataset.stil = neu;
+  $("stil-meldung").textContent = "";
+  if (!SZENEN[neu].start()) {
+    neu = "cartoon";
+    document.body.dataset.stil = neu;
+    SZENEN[neu].start();
+    $("stil-meldung").textContent = "Dieser Stil braucht WebGL, das hier nicht verfügbar ist.";
+  }
+  stil = neu;
+  document.querySelectorAll("[data-stil-wahl]").forEach((knopf) => {
+    knopf.setAttribute("aria-pressed", String(knopf.dataset.stilWahl === stil));
+  });
+}
+
+document.querySelectorAll("[data-stil-wahl]").forEach((knopf) => {
+  knopf.addEventListener("click", () => {
+    stilWaehlen(knopf.dataset.stilWahl);
+    speichern("stil", stil);
+    szeneZeichnen(new Date());
+    SZENEN[stil].rakete();
+  });
+});
 
 // Alle 40 bis 100 Sekunden schaut ein UFO oder ein Meteorit vorbei.
 let naechsterGast = "ufo";
 function gastSchicken() {
-  abspielen(naechsterGast, "unterwegs");
+  SZENEN[stil].gast(naechsterGast);
   naechsterGast = Math.random() < 0.5 ? "ufo" : "meteorit";
   setTimeout(gastSchicken, (40 + Math.random() * 60) * 1000);
 }
-function sterneStreuen() {
-  const ns = "http://www.w3.org/2000/svg";
-  for (let i = 0; i < 130; i++) {
-    const stern = document.createElementNS(ns, "circle");
-    stern.setAttribute("cx", Math.random() * 100 + "%");
-    stern.setAttribute("cy", Math.random() * 100 + "%");
-    stern.setAttribute("r", (0.7 + Math.random() * 1.2).toFixed(1));
-    if (i % 4 === 0) {
-      stern.classList.add("funkelt");
-      stern.style.animationDelay = -Math.random() * 8 + "s";
-    }
-    $("sterne").append(stern);
-  }
-}
-
 function uhrStellen() {
   const jetzt = new Date();
   const min = minuten(jetzt);
   if (min === letzteMinute) return;
   // Die Rakete startet beim Öffnen der Seite und zu jeder Viertelstunde.
-  if (letzteMinute === -1 || min % 15 === 0) abspielen("rakete", "startet");
+  if (letzteMinute === -1 || min % 15 === 0) SZENEN[stil].rakete();
   letzteMinute = min;
 
   $("gruss").textContent = gruss(jetzt.getHours());
@@ -116,7 +121,7 @@ function uhrStellen() {
   $("datum").textContent = jetzt.toLocaleDateString("de-DE", {
     weekday: "long", day: "numeric", month: "long", year: "numeric",
   });
-  landschaftZeichnen(jetzt);
+  szeneZeichnen(jetzt);
 }
 // ---------- Wetter (Open-Meteo, ohne Anmeldung) ----------
 const WETTER = [
@@ -160,15 +165,15 @@ async function wetterZeigen() {
     });
     const code = daten.current.weather_code;
     const [, art, text] = WETTER.find(([codes]) => codes.includes(code)) ?? [null, "klar", "Wetter"];
-    document.body.dataset.wetter = art;
+    wetterArt = art;
     const zeit = (text) => Number(text.slice(11, 13)) * 60 + Number(text.slice(14, 16));
     const auf = zeit(daten.daily.sunrise[0]);
     const unter = zeit(daten.daily.sunset[0]);
     if (unter > auf) {
       sonne = { auf, unter };
       speichern("sonne", sonne);
-      landschaftZeichnen(new Date());
     }
+    szeneZeichnen(new Date());
     $("wetter-temp").textContent = Math.round(daten.current.temperature_2m) + " °C";
     $("wetter-text").textContent = `${text} in ${ort.name}`;
     $("wetter-spanne").textContent =
@@ -314,7 +319,8 @@ $("link-form").addEventListener("submit", (ereignis) => {
 });
 
 // ---------- Start ----------
-sterneStreuen();
+// index.html?stil=pixel öffnet einen Stil direkt, ohne die gespeicherte Auswahl zu ändern
+stilWaehlen(new URLSearchParams(location.search).get("stil") || laden("stil", "cartoon"));
 uhrStellen();
 setInterval(uhrStellen, 1000);
 setTimeout(gastSchicken, 15000);
