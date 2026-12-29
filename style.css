@@ -322,6 +322,7 @@ footer a { color: inherit; }
 
 @media (max-width: 760px) {
   .landschaft { left: auto; right: 0; transform: none; } /* Raumstation und Rakete im Blick */
+  .gestirn { margin-top: 8rem; } /* unterhalb der Wetteranzeige */
   main { grid-template-columns: minmax(0, 1fr); }
   .planeten li { flex-basis: 50%; }
   .link-form { grid-template-columns: 1fr; }
