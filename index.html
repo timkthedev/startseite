@@ -112,6 +112,11 @@
   </header>
 
   <main>
+    <form class="suche" role="search" action="https://www.google.com/search">
+      <label class="versteckt" for="suche-feld">Im Web suchen</label>
+      <input id="suche-feld" name="q" type="text" placeholder="Im Web suchen" autocomplete="off" required autofocus>
+      <button type="submit">Suchen</button>
+    </form>
     <section class="zettel" aria-labelledby="todo-titel">
       <h2 id="todo-titel">Missionsplan</h2>
       <ul id="todo-liste" class="todos"></ul>
