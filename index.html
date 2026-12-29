@@ -7,9 +7,8 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="stile/stile.css">
 </head>
-<body data-stil="cartoon" data-himmel="tag" data-wetter="klar">
+<body data-stil="pixel" data-himmel="tag" data-wetter="klar">
   <header class="buehne">
-    <canvas id="weltall" class="weltall" aria-hidden="true"></canvas>
     <canvas id="pixelwelt" class="pixelwelt" aria-hidden="true"></canvas>
     <div class="himmel" aria-hidden="true">
       <svg id="sterne" class="sterne"></svg>
@@ -23,14 +22,12 @@
       <svg class="nebelfleck w3" viewBox="0 0 300 70"><path d="M20 30h150a9 9 0 0 1 0 18H60a7 7 0 0 0 0 14h170M120 12h130a9 9 0 0 1 0 18h-40"/></svg>
       <i class="schnuppe s1"></i><i class="schnuppe s2"></i>
       <svg id="ufo" class="gast ufo" viewBox="0 0 120 64">
-        <defs><linearGradient id="ufo-metall" x2="0" y2="1"><stop stop-color="#dfe8f2"/><stop offset=".45" stop-color="#7f8b9c"/><stop offset="1" stop-color="#2b323f"/></linearGradient></defs>
         <path class="ufo-glas" d="M36 28a24 24 0 0 1 48 0z"/>
         <circle class="alien" cx="60" cy="20" r="7"/><circle class="visier" cx="57.500" cy="19" r="1.500"/><circle class="visier" cx="62.500" cy="19" r="1.500"/>
         <ellipse class="s-metall" cx="60" cy="34" rx="56" ry="14"/><ellipse class="ufo-bauch" cx="60" cy="40" rx="34" ry="7"/>
         <circle class="ufo-licht" cx="20" cy="34" r="4"/><circle class="ufo-licht" cx="46" cy="37" r="4"/><circle class="ufo-licht" cx="74" cy="37" r="4"/><circle class="ufo-licht" cx="100" cy="34" r="4"/>
       </svg>
-      <svg id="meteorit" class="gast meteorit" viewBox="0 0 200 60" preserveAspectRatio="none">
-        <defs><linearGradient id="glut"><stop stop-color="#ff7a35" stop-opacity="0"/><stop offset="1" stop-color="#ffb066"/></linearGradient><linearGradient id="glut-hell"><stop stop-color="#ffe0a8" stop-opacity="0"/><stop offset="1" stop-color="#fff6e0"/></linearGradient></defs>
+      <svg id="meteorit" class="gast meteorit" viewBox="0 0 200 60">
         <path class="schweif-a" d="M0 30 150 6v48z"/><path class="schweif-b" d="M60 30 155 14v32z"/>
         <path class="stein" d="M150 14l22-8 18 12 4 20-16 16-24-2-12-18z"/>
         <circle class="stein-krater" cx="168" cy="24" r="5"/><circle class="stein-krater" cx="178" cy="40" r="4"/>
@@ -39,10 +36,6 @@
 
     <svg class="landschaft" viewBox="0 0 1600 300" aria-hidden="true">
       <defs>
-        <linearGradient id="metall-kuppel" x2="0" y2="1"><stop stop-color="#e9edf2"/><stop offset=".45" stop-color="#a7adb6"/><stop offset="1" stop-color="#565a63"/></linearGradient>
-        <linearGradient id="metall-rumpf"><stop stop-color="#4d5159"/><stop offset=".55" stop-color="#b9bec6"/><stop offset=".8" stop-color="#f4f6f8"/><stop offset="1" stop-color="#9ba1aa"/></linearGradient>
-        <linearGradient id="lack-rot"><stop stop-color="#3d110b"/><stop offset=".6" stop-color="#94301f"/><stop offset=".82" stop-color="#c9553d"/><stop offset="1" stop-color="#7a2619"/></linearGradient>
-        <linearGradient id="feuer" x2="0" y2="1"><stop stop-color="#fffdf2"/><stop offset=".35" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff6a1f" stop-opacity="0"/></linearGradient>
         <clipPath id="planetenrand"><circle cx="400" cy="118" r="92"/></clipPath>
         <clipPath id="ring-vorn"><path d="M180 118H620V260H180z"/></clipPath>
       </defs>
@@ -63,7 +56,6 @@
       <path class="nah" d="M0 238C200 222 420 246 640 238S1000 232 1120 232H1400C1480 232 1540 224 1600 218V300H0z"/>
       <g class="krater"><ellipse cx="180" cy="248" rx="52" ry="7"/><ellipse cx="620" cy="256" rx="70" ry="8"/><ellipse cx="860" cy="246" rx="34" ry="5"/><ellipse cx="1500" cy="242" rx="44" ry="6"/></g>
 
-      <g class="schlagschatten"><ellipse cx="1262" cy="234" rx="56" ry="4"/><ellipse cx="1350" cy="234" rx="36" ry="3"/><ellipse cx="1156" cy="237" rx="44" ry="3"/><ellipse cx="1016" cy="241" rx="18" ry="2"/></g>
       <g class="station">
         <path class="s-metall" d="M1290 218h70v8h-70zM1395 232V176h3v56z"/>
         <path class="s-metall" d="M1384 172a14 14 0 0 0 24 10z"/>
@@ -152,14 +144,11 @@
     <div class="stilwahl" role="group" aria-label="Stil der Startseite">
       <span>Stil:</span>
       <button type="button" data-stil-wahl="cartoon">Cartoon</button>
-      <button type="button" data-stil-wahl="realistisch">Realistisch</button>
       <button type="button" data-stil-wahl="pixel">Pixel-Art</button>
     </div>
-    <span id="stil-meldung" role="status"></span>
     <span>Wetterdaten: <a href="https://open-meteo.com/">Open-Meteo</a></span>
   </footer>
   <script src="stile/cartoon.js"></script>
-  <script src="stile/realistisch.js"></script>
   <script src="stile/pixel.js"></script>
   <script src="app.js"></script>
 </body>

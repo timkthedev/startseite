@@ -54,7 +54,7 @@ function abspielen(id, klasse) {
   element.classList.add(klasse);
 }
 
-// ---------- Szene: Cartoon, realistisch oder Pixel-Art (Ordner "stile") ----------
+// ---------- Szene: Cartoon oder Pixel-Art (Ordner "stile") ----------
 let stil = "cartoon";
 let wetterArt = "klar";
 
@@ -76,16 +76,10 @@ function szeneZeichnen(datum) {
 }
 
 function stilWaehlen(neu) {
-  if (!SZENEN[neu]) neu = "cartoon";
+  if (!SZENEN[neu]) neu = "pixel";
   SZENEN[stil].stop();
   document.body.dataset.stil = neu;
-  $("stil-meldung").textContent = "";
-  if (!SZENEN[neu].start()) {
-    neu = "cartoon";
-    document.body.dataset.stil = neu;
-    SZENEN[neu].start();
-    $("stil-meldung").textContent = "Dieser Stil braucht WebGL, das hier nicht verfügbar ist.";
-  }
+  SZENEN[neu].start();
   stil = neu;
   document.querySelectorAll("[data-stil-wahl]").forEach((knopf) => {
     knopf.setAttribute("aria-pressed", String(knopf.dataset.stilWahl === stil));

@@ -1,5 +1,5 @@
-/* Zusatzstile "realistisch" und "pixel". Der Cartoon-Stil steht in ../style.css. */
-.weltall, .pixelwelt, .pixeluhr, .schlagschatten { display: none; }
+/* Stilauswahl und Pixel-Art. Der Cartoon-Stil steht in ../style.css. */
+.pixelwelt, .pixeluhr { display: none; }
 body:not([data-stil="cartoon"]) :is(.sterne, .sonne, .mond, .nebelfleck) { display: none !important; }
 
 /* ---------- Stilauswahl ---------- */
@@ -8,69 +8,6 @@ footer { display: flex; flex-wrap: wrap; justify-content: center; align-items: c
 .stilwahl button { padding: 0.2rem 0; color: inherit; background: none; border: 0; border-bottom: 2px solid transparent; }
 .stilwahl button:hover { border-color: currentColor; }
 .stilwahl button[aria-pressed="true"] { font-weight: 700; border-color: var(--gelb); }
-
-/* ---------- Realistisch ---------- */
-body[data-stil="realistisch"] { --schrift: #f3efe8; color: #f3efe8; }
-body[data-stil="realistisch"][data-himmel="morgen"] { --boden: #1b1110; }
-body[data-stil="realistisch"][data-himmel="tag"] { --boden: #2b1a13; }
-body[data-stil="realistisch"][data-himmel="abend"] { --boden: #160d0e; }
-body[data-stil="realistisch"][data-himmel="nacht"] { --boden: #08080c; }
-[data-stil="realistisch"] .weltall { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
-[data-stil="realistisch"] .buehne { background: var(--boden); }
-[data-stil="realistisch"] .kopf { text-shadow: 0 0 1.4rem rgba(2, 4, 10, 0.75); }
-
-/* Himmel, Planet und Gelände kommen aus der Leinwand, vom SVG bleiben Station, Astronaut und Rakete */
-[data-stil="realistisch"] .landschaft > :is(.ringplanet, .fern, .grat, .mittel, .nah, .krater, .boden) { display: none; }
-[data-stil="realistisch"] .schlagschatten { display: block; fill: #000; opacity: 0.55; filter: blur(2px); }
-[data-stil="realistisch"] .landschaft .s-wand { fill: url(#metall-kuppel); }
-[data-stil="realistisch"] .landschaft .s-metall { fill: #5d626c; }
-[data-stil="realistisch"] .landschaft .s-band { fill: #6d2a1e; }
-[data-stil="realistisch"] .rakete .s-wand { fill: url(#metall-rumpf); }
-[data-stil="realistisch"] .landschaft .rot { fill: url(#lack-rot); }
-[data-stil="realistisch"] .landschaft .fenster { fill: #ffd894; stroke: #23262c; stroke-width: 1; }
-[data-stil="realistisch"] .flamme { fill: url(#feuer); filter: drop-shadow(0 0 7px #ff9a3c); }
-[data-stil="realistisch"][data-himmel="nacht"] .landschaft :is(.s-wand, .s-metall, .s-band, .rot) { filter: brightness(0.42) saturate(0.8); }
-[data-stil="realistisch"]:is([data-himmel="abend"], [data-himmel="morgen"]) .landschaft :is(.s-wand, .s-metall, .s-band, .rot) { filter: brightness(0.68) sepia(0.35); }
-[data-stil="realistisch"]:not([data-himmel="tag"]) .station .fenster { filter: drop-shadow(0 0 5px #ffb14d); }
-[data-stil="realistisch"] .niederschlag { filter: blur(0.8px) opacity(0.6); }
-[data-stil="realistisch"][data-wetter="nebel"] .niederschlag { display: none; }
-
-[data-stil="realistisch"] .zettel { background: linear-gradient(160deg, #e9dfc8, #d3c5a6 70%, #c2b18f); }
-[data-stil="realistisch"] .planet::before {
-  background:
-    radial-gradient(circle at 68% 30%, transparent 28%, rgba(0, 0, 0, 0.5) 58%, rgba(0, 0, 0, 0.94) 86%),
-    var(--flaeche);
-  box-shadow: 2px -2px 0.8rem var(--schimmer);
-}
-[data-stil="realistisch"] .planeten a:hover .planet::before { transform: scale(1.08); }
-[data-stil="realistisch"] .planeten li:nth-child(4n+1) {
-  --schimmer: rgba(255, 140, 90, 0.3);
-  --flaeche: radial-gradient(ellipse 40% 14% at 55% 42%, #6d3420, transparent), radial-gradient(ellipse 30% 20% at 35% 66%, #8a452a, transparent), radial-gradient(ellipse 34% 9% at 52% 6%, #f3dccb, transparent), #c4683d;
-}
-[data-stil="realistisch"] .planeten li:nth-child(4n+2) {
-  --schimmer: rgba(255, 220, 150, 0.3);
-  --flaeche: linear-gradient(-14deg, #a98350, #d9bd84 22%, #c39c62 34%, #ecd9a8 48%, #cfae74 60%, #b58d57 72%, #dcc38c);
-}
-[data-stil="realistisch"] .planeten li:nth-child(4n+3) {
-  --schimmer: rgba(140, 240, 235, 0.3);
-  --flaeche: linear-gradient(-6deg, #4aa3a8, #8fd3d3 40%, #79c4c8 58%, #a9e2df);
-}
-[data-stil="realistisch"] .planeten li:nth-child(4n) {
-  --schimmer: rgba(100, 160, 255, 0.4);
-  --flaeche: radial-gradient(ellipse 18% 8% at 58% 46%, #16306f, transparent), linear-gradient(-10deg, #1f49a8, #3f74dc 35%, #2f5fc6 50%, #5b8fee 66%, #2a57bd);
-}
-[data-stil="realistisch"] .planeten li:nth-child(4n+2) .planet::after { border-color: #b9a27a; }
-[data-stil="realistisch"] .ufo { width: 4rem; top: 46%; filter: drop-shadow(0 0 6px rgba(190, 225, 255, 0.7)); }
-[data-stil="realistisch"] .alien, [data-stil="realistisch"] .ufo .visier { display: none; }
-[data-stil="realistisch"] .ufo-glas { fill: #3b5468; }
-[data-stil="realistisch"] .ufo .s-metall { fill: url(#ufo-metall); }
-[data-stil="realistisch"] .ufo-bauch { fill: #1c222d; }
-[data-stil="realistisch"] .ufo-licht { fill: #e6f4ff; }
-[data-stil="realistisch"] .meteorit { width: 15rem; height: 1.6rem; filter: blur(1.5px) drop-shadow(0 0 10px rgba(255, 170, 90, 0.8)); }
-[data-stil="realistisch"] .schweif-a { fill: url(#glut); }
-[data-stil="realistisch"] .schweif-b { fill: url(#glut-hell); }
-[data-stil="realistisch"] .stein { fill: #fff3da; }
-[data-stil="realistisch"] .stein-krater { display: none; }
 
 /* ---------- Pixel-Art ---------- */
 body[data-stil="pixel"] {
