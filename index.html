@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Startseite</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-himmel="tag">
+  <main>
+    <header class="kopf">
+      <div>
+        <p id="gruss" class="gruss"></p>
+        <h1><time id="uhr" class="uhr">--:--</time></h1>
+        <p id="datum" class="datum"></p>
+      </div>
+
+      <section class="wetter" aria-label="Wetter">
+        <div id="wetter-anzeige" hidden>
+          <p class="wetter-jetzt"><span id="wetter-symbol" aria-hidden="true"></span> <span id="wetter-temp"></span></p>
+          <p id="wetter-text"></p>
+          <p id="wetter-spanne"></p>
+        </div>
+        <p id="wetter-meldung" role="status"></p>
+        <button id="ort-aendern" class="textknopf" type="button" hidden>Ort ändern</button>
+        <form id="ort-form" class="zeile" hidden>
+          <label class="versteckt" for="ort-feld">Ort für das Wetter</label>
+          <input id="ort-feld" type="text" placeholder="Dein Ort" autocomplete="off" required>
+          <button type="submit">Anzeigen</button>
+        </form>
+      </section>
+    </header>
+
+    <div class="spalten">
+      <section class="karte" aria-labelledby="todo-titel">
+        <h2 id="todo-titel">To-dos</h2>
+        <form id="todo-form" class="zeile">
+          <label class="versteckt" for="todo-feld">Neue Aufgabe</label>
+          <input id="todo-feld" type="text" placeholder="Was steht an?" maxlength="200" autocomplete="off" required>
+          <button type="submit">Hinzufügen</button>
+        </form>
+        <ul id="todo-liste" class="todos"></ul>
+        <p id="todo-leer" class="leer">Noch nichts eingetragen.</p>
+      </section>
+
+      <section class="karte" aria-labelledby="links-titel">
+        <div class="karten-kopf">
+          <h2 id="links-titel">Lieblingsseiten</h2>
+          <button id="links-bearbeiten" class="textknopf" type="button" aria-expanded="false">Bearbeiten</button>
+        </div>
+        <ul id="links-liste" class="kacheln"></ul>
+        <form id="link-form" class="link-form" hidden>
+          <label class="versteckt" for="link-name">Name der Seite</label>
+          <input id="link-name" type="text" placeholder="Name" maxlength="30" autocomplete="off" required>
+          <label class="versteckt" for="link-adresse">Adresse der Seite</label>
+          <input id="link-adresse" type="text" placeholder="Adresse, z. B. wikipedia.org" autocomplete="off" required>
+          <button type="submit">Hinzufügen</button>
+          <p id="link-fehler" class="fehler" role="alert"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer>Wetterdaten: <a href="https://open-meteo.com/">Open-Meteo</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>
