@@ -95,7 +95,7 @@ function stilWaehlen(neu) {
 document.querySelectorAll("[data-stil-wahl]").forEach((knopf) => {
   knopf.addEventListener("click", () => {
     stilWaehlen(knopf.dataset.stilWahl);
-    speichern("stil", stil);
+    speichern("stilwahl", stil);
     szeneZeichnen(new Date());
     SZENEN[stil].rakete();
   });
@@ -320,7 +320,7 @@ $("link-form").addEventListener("submit", (ereignis) => {
 
 // ---------- Start ----------
 // index.html?stil=pixel öffnet einen Stil direkt, ohne die gespeicherte Auswahl zu ändern
-stilWaehlen(new URLSearchParams(location.search).get("stil") || laden("stil", "cartoon"));
+stilWaehlen(new URLSearchParams(location.search).get("stil") || laden("stilwahl", "pixel"));
 uhrStellen();
 setInterval(uhrStellen, 1000);
 setTimeout(gastSchicken, 15000);
