@@ -198,8 +198,19 @@ main {
   gap: 2rem 3.5rem;
   align-items: start;
 }
-/* das Feld selbst sitzt in der Seitenmitte, der Knopf rechts daneben */
-.suche { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr minmax(0, 38rem) 1fr; gap: 0.5rem; font-size: 1.2rem; }
+/* Das Feld selbst sitzt in der Bildschirmmitte (knapp über der Fahne), der Knopf rechts daneben */
+.suche {
+  position: absolute;
+  top: max(48vh, 22rem);
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 33rem) 1fr;
+  gap: 0.5rem;
+  padding: 0 1.75rem;
+  font-size: 1.2rem;
+}
 .suche input { grid-column: 2; }
 .suche button { justify-self: start; }
 h2 { font-size: 1.4rem; font-weight: 700; line-height: 1.3; }
@@ -333,7 +344,7 @@ footer a { color: inherit; }
   .landschaft { left: auto; right: 0; transform: none; } /* Raumstation und Rakete im Blick */
   .gestirn { margin-top: 8rem; } /* unterhalb der Wetteranzeige */
   main { grid-template-columns: minmax(0, 1fr); }
-  .suche { grid-template-columns: minmax(0, 1fr) auto; }
+  .suche { position: relative; top: 0; transform: none; margin: 1.5rem 0 13rem; grid-template-columns: minmax(0, 1fr) auto; }
   .suche input { grid-column: 1; }
   .planeten li { flex-basis: 50%; }
   .link-form { grid-template-columns: 1fr; }
