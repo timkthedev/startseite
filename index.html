@@ -6,18 +6,67 @@
   <title>Startseite</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body data-himmel="tag">
-  <main>
-    <header class="kopf">
+<body data-himmel="tag" data-wetter="klar">
+  <header class="buehne">
+    <div class="himmel" aria-hidden="true">
+      <svg id="sterne" class="sterne"></svg>
+      <div id="sonne" class="gestirn sonne"></div>
+      <svg id="mond" class="gestirn mond" viewBox="-42 -42 84 84">
+        <circle r="40" class="mond-schatten"/>
+        <path id="mond-licht" class="mond-licht"/>
+      </svg>
+      <svg class="wolke w1" viewBox="0 0 220 60"><path d="M0 60h220c0-16-14-26-32-24-4-18-32-24-46-10C130 4 88 4 78 28 58 18 36 28 36 42 18 38 0 46 0 60z"/></svg>
+      <svg class="wolke w2" viewBox="0 0 220 60"><path d="M0 60h220c0-16-14-26-32-24-4-18-32-24-46-10C130 4 88 4 78 28 58 18 36 28 36 42 18 38 0 46 0 60z"/></svg>
+      <svg class="wolke w3" viewBox="0 0 220 60"><path d="M0 60h220c0-16-14-26-32-24-4-18-32-24-46-10C130 4 88 4 78 28 58 18 36 28 36 42 18 38 0 46 0 60z"/></svg>
+    </div>
+
+    <svg class="landschaft" viewBox="0 0 1600 300" aria-hidden="true">
+      <path class="fern" d="M0 190 120 150 230 175 380 120 520 165 700 110 820 140 980 60 1060 95 1180 20 1290 90 1380 55 1500 120 1600 85V300H0z"/>
+      <path class="schneekappe" d="M1180 20 1222 47 1204 50 1188 42 1168 56 1148 40zM980 60 1010 73 994 80 979 72 964 82 950 75z"/>
+      <path class="mittel" d="M0 210C200 150 380 200 560 190S900 130 1100 170 1450 200 1600 150V300H0z"/>
+      <rect class="see" x="480" y="236" width="640" height="50"/>
+      <path class="glanz" d="M640 256h90M760 264h60M860 254h110M700 272h50M930 270h70"/>
+
+      <g class="nah">
+        <path d="M200 232l16-46 16 46zM226 232l20-62 20 62zM258 232l14-40 14 40zM1392 232l18-56 18 56zM1420 232l14-42 14 42zM1238 232l16-50 16 50z"/>
+        <path d="M0 232H470C520 232 540 262 600 268V300H0zM1130 232H1600V300H1000V268C1060 262 1080 232 1130 232z"/>
+      </g>
+
+      <g class="huette">
+        <g class="rauch"><circle cx="1336" cy="164" r="5"/><circle cx="1336" cy="164" r="5"/><circle cx="1336" cy="164" r="5"/></g>
+        <path class="huette-dach" d="M1331 170h10v20h-10z"/>
+        <path class="huette-wand" d="M1290 196h56v36h-56z"/>
+        <path class="huette-dach" d="M1280 200 1318 168 1356 200z"/>
+        <path class="fenster" d="M1299 207h12v12h-12zM1325 207h12v12h-12z"/>
+      </g>
+
+      <g id="zug" class="zug">
+        <path class="z-rot" d="M192 214h12v-8h20v24h-32z"/><path class="z-gelb" d="M154 212h34v18h-34z"/>
+        <path class="z-gruen" d="M116 212h34v18h-34z"/><path class="z-blau" d="M78 212h34v18H78z"/>
+        <path class="z-fenster" d="M208 210h11v8h-11zM159 216h9v6h-9zM174 216h9v6h-9zM121 216h9v6h-9zM136 216h9v6h-9zM83 216h9v6h-9zM98 216h9v6h-9z"/>
+      </g>
+
+      <g class="bruecke">
+        <path d="M455 230h690v9H455z"/>
+        <path class="boegen" d="M520 274v-8a40 26 0 0 1 80 0v8-8a40 26 0 0 1 80 0v8-8a40 26 0 0 1 80 0v8-8a40 26 0 0 1 80 0v8-8a40 26 0 0 1 80 0v8-8a40 26 0 0 1 80 0v8-8a40 26 0 0 1 80 0v8"/>
+      </g>
+
+      <g class="boden">
+        <path d="M0 268C260 244 480 288 800 284S1320 252 1600 270V301H0z"/>
+        <path d="M30 280l26-84 26 84zM72 280l18-58 18 58zM1500 280l24-78 24 78zM1540 280l30-98 30 98z"/>
+      </g>
+    </svg>
+    <div class="niederschlag" aria-hidden="true"></div>
+
+    <div class="kopf">
       <div>
         <p id="gruss" class="gruss"></p>
         <h1><time id="uhr" class="uhr">--:--</time></h1>
         <p id="datum" class="datum"></p>
       </div>
-
       <section class="wetter" aria-label="Wetter">
         <div id="wetter-anzeige" hidden>
-          <p class="wetter-jetzt"><span id="wetter-symbol" aria-hidden="true"></span> <span id="wetter-temp"></span></p>
+          <p id="wetter-temp" class="wetter-temp"></p>
           <p id="wetter-text"></p>
           <p id="wetter-spanne"></p>
         </div>
@@ -29,36 +78,36 @@
           <button type="submit">Anzeigen</button>
         </form>
       </section>
-    </header>
-
-    <div class="spalten">
-      <section class="karte" aria-labelledby="todo-titel">
-        <h2 id="todo-titel">To-dos</h2>
-        <form id="todo-form" class="zeile">
-          <label class="versteckt" for="todo-feld">Neue Aufgabe</label>
-          <input id="todo-feld" type="text" placeholder="Was steht an?" maxlength="200" autocomplete="off" required>
-          <button type="submit">Hinzufügen</button>
-        </form>
-        <ul id="todo-liste" class="todos"></ul>
-        <p id="todo-leer" class="leer">Noch nichts eingetragen.</p>
-      </section>
-
-      <section class="karte" aria-labelledby="links-titel">
-        <div class="karten-kopf">
-          <h2 id="links-titel">Lieblingsseiten</h2>
-          <button id="links-bearbeiten" class="textknopf" type="button" aria-expanded="false">Bearbeiten</button>
-        </div>
-        <ul id="links-liste" class="kacheln"></ul>
-        <form id="link-form" class="link-form" hidden>
-          <label class="versteckt" for="link-name">Name der Seite</label>
-          <input id="link-name" type="text" placeholder="Name" maxlength="30" autocomplete="off" required>
-          <label class="versteckt" for="link-adresse">Adresse der Seite</label>
-          <input id="link-adresse" type="text" placeholder="Adresse, z. B. wikipedia.org" autocomplete="off" required>
-          <button type="submit">Hinzufügen</button>
-          <p id="link-fehler" class="fehler" role="alert"></p>
-        </form>
-      </section>
     </div>
+  </header>
+
+  <main>
+    <section class="zettel" aria-labelledby="todo-titel">
+      <h2 id="todo-titel">Heute noch</h2>
+      <ul id="todo-liste" class="todos"></ul>
+      <p id="todo-leer" class="leer">Nichts offen. Schön!</p>
+      <form id="todo-form" class="zeile">
+        <label class="versteckt" for="todo-feld">Neue Aufgabe</label>
+        <input id="todo-feld" type="text" placeholder="Was steht an?" maxlength="200" autocomplete="off" required>
+        <button type="submit">Notieren</button>
+      </form>
+    </section>
+
+    <section class="bahnhof" aria-labelledby="links-titel">
+      <div class="bahnhof-kopf">
+        <h2 id="links-titel">Einsteigen, bitte</h2>
+        <button id="links-bearbeiten" class="textknopf" type="button" aria-expanded="false">Waggons ändern</button>
+      </div>
+      <ul id="links-liste" class="waggons"></ul>
+      <form id="link-form" class="link-form" hidden>
+        <label class="versteckt" for="link-name">Name der Seite</label>
+        <input id="link-name" type="text" placeholder="Name" maxlength="30" autocomplete="off" required>
+        <label class="versteckt" for="link-adresse">Adresse der Seite</label>
+        <input id="link-adresse" type="text" placeholder="Adresse, z. B. wikipedia.org" autocomplete="off" required>
+        <button type="submit">Anhängen</button>
+        <p id="link-fehler" class="fehler" role="alert"></p>
+      </form>
+    </section>
   </main>
 
   <footer>Wetterdaten: <a href="https://open-meteo.com/">Open-Meteo</a></footer>

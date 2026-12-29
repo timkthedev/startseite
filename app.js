@@ -26,38 +26,104 @@ function entfernenKnopf(beschriftung, aktion) {
 }
 
 // ---------- Uhr, Datum, Himmel ----------
-function tageszeit(stunde) {
-  if (stunde >= 5 && stunde < 9) return ["morgen", "Guten Morgen"];
-  if (stunde >= 9 && stunde < 18) return ["tag", "Guten Tag"];
-  if (stunde >= 18 && stunde < 22) return ["abend", "Guten Abend"];
-  return ["nacht", "Gute Nacht"];
+const minuten = (datum) => datum.getHours() * 60 + datum.getMinutes();
+
+// Sonnenauf- und -untergang in Minuten seit Mitternacht, das Wetter liefert die echten Werte.
+let sonne = laden("sonne", { auf: 7 * 60, unter: 19 * 60 });
+let letzteMinute = -1;
+
+function gruss(stunde) {
+  if (stunde >= 5 && stunde < 11) return "Guten Morgen";
+  if (stunde >= 11 && stunde < 18) return "Guten Tag";
+  if (stunde >= 18 && stunde < 23) return "Guten Abend";
+  return "Gute Nacht";
+}
+
+function himmel(min) {
+  if (min >= sonne.auf - 45 && min < sonne.auf + 90) return "morgen";
+  if (min >= sonne.auf + 90 && min < sonne.unter - 75) return "tag";
+  if (min >= sonne.unter - 75 && min < sonne.unter + 60) return "abend";
+  return "nacht";
+}
+
+function platzieren(id, x, y) {
+  $(id).style.setProperty("--x", x + "%");
+  $(id).style.setProperty("--y", y + "%");
+}
+
+// Beleuchteter Teil des Mondes, 0 = Neumond, 0.5 = Vollmond
+function mondZeichnen(datum) {
+  const tage = datum.getTime() / 86400000 - 10962.76;
+  const phase = (((tage % 29.530588) + 29.530588) % 29.530588) / 29.530588;
+  const breite = 40 * Math.abs(Math.cos(2 * Math.PI * phase));
+  const sichel = phase < 0.25 || phase > 0.75;
+  $("mond-licht").setAttribute("d", `M0-40A40 40 0 0 1 0 40A${breite} 40 0 0 ${sichel ? 0 : 1} 0-40z`);
+  $("mond-licht").setAttribute("transform", phase > 0.5 ? "scale(-1 1)" : "");
+}
+
+function landschaftZeichnen(datum) {
+  const min = minuten(datum);
+  document.body.dataset.himmel = himmel(min);
+
+  const tag = (min - sonne.auf) / (sonne.unter - sonne.auf);
+  platzieren("sonne", 10 + 75 * Math.min(1.05, Math.max(-0.05, tag)), 66 - 46 * Math.sin(Math.PI * Math.min(1.1, Math.max(-0.1, tag))));
+
+  const nachtLaenge = 1440 - (sonne.unter - sonne.auf);
+  const nacht = ((min - sonne.unter + 1440) % 1440) / nachtLaenge;
+  platzieren("mond", 52 + 32 * Math.min(1, nacht), 44 - 14 * Math.sin(Math.PI * Math.min(1, nacht)));
+  mondZeichnen(datum);
+}
+
+function zugFahren() {
+  const zug = $("zug");
+  zug.classList.remove("faehrt");
+  zug.getBoundingClientRect(); // Animation neu starten
+  zug.classList.add("faehrt");
+}
+
+function sterneStreuen() {
+  const ns = "http://www.w3.org/2000/svg";
+  for (let i = 0; i < 80; i++) {
+    const stern = document.createElementNS(ns, "circle");
+    stern.setAttribute("cx", Math.random() * 100 + "%");
+    stern.setAttribute("cy", Math.random() * 100 + "%");
+    stern.setAttribute("r", (0.7 + Math.random() * 1.2).toFixed(1));
+    if (i % 4 === 0) {
+      stern.classList.add("funkelt");
+      stern.style.animationDelay = -Math.random() * 8 + "s";
+    }
+    $("sterne").append(stern);
+  }
 }
 
 function uhrStellen() {
   const jetzt = new Date();
-  const [himmel, gruss] = tageszeit(jetzt.getHours());
-  document.body.dataset.himmel = himmel;
-  $("gruss").textContent = gruss;
+  const min = minuten(jetzt);
+  if (min === letzteMinute) return;
+  // Der Zug kommt beim Öffnen der Seite und zu jeder Viertelstunde.
+  if (letzteMinute === -1 || min % 15 === 0) zugFahren();
+  letzteMinute = min;
+
+  $("gruss").textContent = gruss(jetzt.getHours());
   $("uhr").textContent = jetzt.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
   $("datum").textContent = jetzt.toLocaleDateString("de-DE", {
     weekday: "long", day: "numeric", month: "long", year: "numeric",
   });
+  landschaftZeichnen(jetzt);
 }
-
 // ---------- Wetter (Open-Meteo, ohne Anmeldung) ----------
 const WETTER = [
-  [[0], "☀️", "Klar"],
-  [[1, 2], "🌤️", "Leicht bewölkt"],
-  [[3], "☁️", "Bedeckt"],
-  [[45, 48], "🌫️", "Nebel"],
-  [[51, 53, 55, 56, 57], "🌦️", "Nieselregen"],
-  [[61, 63, 65, 66, 67], "🌧️", "Regen"],
-  [[71, 73, 75, 77], "🌨️", "Schnee"],
-  [[80, 81, 82], "🌦️", "Regenschauer"],
-  [[85, 86], "🌨️", "Schneeschauer"],
-  [[95, 96, 99], "⛈️", "Gewitter"],
+  [[0], "klar", "Klar"],
+  [[1, 2], "wolkig", "Leicht bewölkt"],
+  [[3], "bedeckt", "Bedeckt"],
+  [[45, 48], "nebel", "Nebel"],
+  [[51, 53, 55, 56, 57], "regen", "Nieselregen"],
+  [[61, 63, 65, 66, 67], "regen", "Regen"],
+  [[71, 73, 75, 77], "schnee", "Schnee"],
+  [[80, 81, 82], "regen", "Regenschauer"],
+  [[85, 86], "schnee", "Schneeschauer"],
+  [[95, 96, 99], "gewitter", "Gewitter"],
 ];
-
 async function holen(adresse, parameter) {
   const antwort = await fetch(adresse + "?" + new URLSearchParams(parameter));
   if (!antwort.ok) throw new Error("HTTP " + antwort.status);
@@ -80,14 +146,22 @@ async function wetterZeigen() {
     const daten = await holen("https://api.open-meteo.com/v1/forecast", {
       latitude: ort.lat,
       longitude: ort.lon,
-      current: "temperature_2m,weather_code,is_day",
-      daily: "temperature_2m_max,temperature_2m_min",
+      current: "temperature_2m,weather_code",
+      daily: "temperature_2m_max,temperature_2m_min,sunrise,sunset",
       timezone: "auto",
       forecast_days: 1,
     });
     const code = daten.current.weather_code;
-    const [, symbol, text] = WETTER.find(([codes]) => codes.includes(code)) ?? [null, "", "Wetter"];
-    $("wetter-symbol").textContent = !daten.current.is_day && code <= 2 ? "🌙" : symbol;
+    const [, art, text] = WETTER.find(([codes]) => codes.includes(code)) ?? [null, "klar", "Wetter"];
+    document.body.dataset.wetter = art;
+    const zeit = (text) => Number(text.slice(11, 13)) * 60 + Number(text.slice(14, 16));
+    const auf = zeit(daten.daily.sunrise[0]);
+    const unter = zeit(daten.daily.sunset[0]);
+    if (unter > auf) {
+      sonne = { auf, unter };
+      speichern("sonne", sonne);
+      landschaftZeichnen(new Date());
+    }
     $("wetter-temp").textContent = Math.round(daten.current.temperature_2m) + " °C";
     $("wetter-text").textContent = `${text} in ${ort.name}`;
     $("wetter-spanne").textContent =
@@ -195,7 +269,7 @@ function linksZeigen() {
     return kachel;
   }));
   $("link-form").hidden = !bearbeiten;
-  $("links-bearbeiten").textContent = bearbeiten ? "Fertig" : "Bearbeiten";
+  $("links-bearbeiten").textContent = bearbeiten ? "Fertig" : "Waggons ändern";
   $("links-bearbeiten").setAttribute("aria-expanded", String(bearbeiten));
 }
 
@@ -231,6 +305,7 @@ $("link-form").addEventListener("submit", (ereignis) => {
 });
 
 // ---------- Start ----------
+sterneStreuen();
 uhrStellen();
 setInterval(uhrStellen, 1000);
 todosZeigen();
