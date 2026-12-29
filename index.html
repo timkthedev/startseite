@@ -15,45 +15,73 @@
         <circle r="40" class="mond-schatten"/>
         <path id="mond-licht" class="mond-licht"/>
       </svg>
-      <svg class="wolke w1" viewBox="0 0 220 60"><path d="M0 60h220c0-16-14-26-32-24-4-18-32-24-46-10C130 4 88 4 78 28 58 18 36 28 36 42 18 38 0 46 0 60z"/></svg>
-      <svg class="wolke w2" viewBox="0 0 220 60"><path d="M0 60h220c0-16-14-26-32-24-4-18-32-24-46-10C130 4 88 4 78 28 58 18 36 28 36 42 18 38 0 46 0 60z"/></svg>
-      <svg class="wolke w3" viewBox="0 0 220 60"><path d="M0 60h220c0-16-14-26-32-24-4-18-32-24-46-10C130 4 88 4 78 28 58 18 36 28 36 42 18 38 0 46 0 60z"/></svg>
+      <svg class="nebelfleck w1" viewBox="0 0 300 70"><path d="M20 30h150a9 9 0 0 1 0 18H60a7 7 0 0 0 0 14h170M120 12h130a9 9 0 0 1 0 18h-40"/></svg>
+      <svg class="nebelfleck w2" viewBox="0 0 300 70"><path d="M20 30h150a9 9 0 0 1 0 18H60a7 7 0 0 0 0 14h170M120 12h130a9 9 0 0 1 0 18h-40"/></svg>
+      <svg class="nebelfleck w3" viewBox="0 0 300 70"><path d="M20 30h150a9 9 0 0 1 0 18H60a7 7 0 0 0 0 14h170M120 12h130a9 9 0 0 1 0 18h-40"/></svg>
+      <i class="schnuppe s1"></i><i class="schnuppe s2"></i>
+      <svg id="ufo" class="gast ufo" viewBox="0 0 120 64">
+        <path class="ufo-glas" d="M36 28a24 24 0 0 1 48 0z"/>
+        <circle class="alien" cx="60" cy="20" r="7"/><circle class="visier" cx="57.500" cy="19" r="1.500"/><circle class="visier" cx="62.500" cy="19" r="1.500"/>
+        <ellipse class="s-metall" cx="60" cy="34" rx="56" ry="14"/><ellipse class="ufo-bauch" cx="60" cy="40" rx="34" ry="7"/>
+        <circle class="ufo-licht" cx="20" cy="34" r="4"/><circle class="ufo-licht" cx="46" cy="37" r="4"/><circle class="ufo-licht" cx="74" cy="37" r="4"/><circle class="ufo-licht" cx="100" cy="34" r="4"/>
+      </svg>
+      <svg id="meteorit" class="gast meteorit" viewBox="0 0 200 60">
+        <path class="schweif-a" d="M0 30 150 6v48z"/><path class="schweif-b" d="M60 30 155 14v32z"/>
+        <path class="stein" d="M150 14l22-8 18 12 4 20-16 16-24-2-12-18z"/>
+        <circle class="stein-krater" cx="168" cy="24" r="5"/><circle class="stein-krater" cx="178" cy="40" r="4"/>
+      </svg>
     </div>
 
     <svg class="landschaft" viewBox="0 0 1600 300" aria-hidden="true">
-      <path class="fern" d="M0 190 120 150 230 175 380 120 520 165 700 110 820 140 980 60 1060 95 1180 20 1290 90 1380 55 1500 120 1600 85V300H0z"/>
-      <path class="schneekappe" d="M1180 20 1222 47 1204 50 1188 42 1168 56 1148 40zM980 60 1010 73 994 80 979 72 964 82 950 75z"/>
-      <path class="mittel" d="M0 210C200 150 380 200 560 190S900 130 1100 170 1450 200 1600 150V300H0z"/>
-      <rect class="see" x="480" y="236" width="640" height="50"/>
-      <path class="glanz" d="M640 256h90M760 264h60M860 254h110M700 272h50M930 270h70"/>
-
-      <g class="nah">
-        <path d="M200 232l16-46 16 46zM226 232l20-62 20 62zM258 232l14-40 14 40zM1392 232l18-56 18 56zM1420 232l14-42 14 42zM1238 232l16-50 16 50z"/>
-        <path d="M0 232H470C520 232 540 262 600 268V300H0zM1130 232H1600V300H1000V268C1060 262 1080 232 1130 232z"/>
+      <defs>
+        <clipPath id="planetenrand"><circle cx="400" cy="118" r="92"/></clipPath>
+        <clipPath id="ring-vorn"><path d="M180 118H620V260H180z"/></clipPath>
+      </defs>
+      <g class="ringplanet" transform="rotate(-14 400 118)">
+        <ellipse class="ring" cx="400" cy="118" rx="168" ry="34"/>
+        <g clip-path="url(#planetenrand)">
+          <path class="p-hell" d="M300 20H500V220H300z"/>
+          <path class="p-dunkel" d="M300 52H500V70H300zM300 98H500V128H300zM300 160H500V176H300z"/>
+          <ellipse class="p-fleck" cx="442" cy="113" rx="20" ry="9"/>
+          <path class="p-schatten" d="M340 20A92 92 0 0 0 400 210H300V20z"/>
+        </g>
+        <ellipse class="ring" cx="400" cy="118" rx="168" ry="34" clip-path="url(#ring-vorn)"/>
       </g>
 
-      <g class="huette">
-        <g class="rauch"><circle cx="1336" cy="164" r="5"/><circle cx="1336" cy="164" r="5"/><circle cx="1336" cy="164" r="5"/></g>
-        <path class="huette-dach" d="M1331 170h10v20h-10z"/>
-        <path class="huette-wand" d="M1290 196h56v36h-56z"/>
-        <path class="huette-dach" d="M1280 200 1318 168 1356 200z"/>
-        <path class="fenster" d="M1299 207h12v12h-12zM1325 207h12v12h-12z"/>
+      <path class="fern" d="M0 200 90 168 150 176 240 140 300 188 460 196 560 160 640 172 760 118 800 122 850 158 980 100 1040 104 1130 150 1250 70 1300 78 1390 132 1480 104 1600 150V300H0z"/>
+      <path class="grat" d="M760 118 800 122 850 158 806 146zM980 100 1040 104 1130 150 1052 134zM1250 70 1300 78 1390 132 1312 112zM240 140 300 188 256 170z"/>
+      <path class="mittel" d="M0 222C160 190 340 226 540 208S880 176 1080 196 1420 214 1600 184V300H0z"/>
+      <path class="nah" d="M0 238C200 222 420 246 640 238S1000 232 1120 232H1400C1480 232 1540 224 1600 218V300H0z"/>
+      <g class="krater"><ellipse cx="180" cy="248" rx="52" ry="7"/><ellipse cx="620" cy="256" rx="70" ry="8"/><ellipse cx="860" cy="246" rx="34" ry="5"/><ellipse cx="1500" cy="242" rx="44" ry="6"/></g>
+
+      <g class="station">
+        <path class="s-metall" d="M1290 218h70v8h-70zM1395 232V176h3v56z"/>
+        <path class="s-metall" d="M1384 172a14 14 0 0 0 24 10z"/>
+        <path class="s-wand" d="M1236 232a36 36 0 0 1 72 0zM1334 232a24 24 0 0 1 48 0z"/>
+        <path class="s-band" d="M1236 226h72v6h-72zM1334 226h48v6h-48z"/>
+        <path class="fenster" d="M1250 212h11v9h-11zM1267 212h11v9h-11zM1284 212h11v9h-11zM1352 214h12v8h-12z"/>
+        <circle class="blinklicht" cx="1396.500" cy="173" r="3"/>
+      </g>
+      <g class="astronaut">
+        <path class="s-metall" d="M1040 240V196h2.500v44z"/><path class="rot" d="M1042.500 197h26v15h-26z"/>
+        <path class="s-wand" d="M1015 224a6 6 0 0 1 12 0v9h-4v7h-4v-7h-4zM1026 222l12-5 1.500 4-12 6z"/>
+        <circle class="s-wand" cx="1021" cy="214" r="7"/><path class="visier" d="M1019 211h8v6h-8z"/>
       </g>
 
-      <g id="zug" class="zug">
-        <path class="z-rot" d="M192 214h12v-8h20v24h-32z"/><path class="z-gelb" d="M154 212h34v18h-34z"/>
-        <path class="z-gruen" d="M116 212h34v18h-34z"/><path class="z-blau" d="M78 212h34v18H78z"/>
-        <path class="z-fenster" d="M208 210h11v8h-11zM159 216h9v6h-9zM174 216h9v6h-9zM121 216h9v6h-9zM136 216h9v6h-9zM83 216h9v6h-9zM98 216h9v6h-9z"/>
-      </g>
-
-      <g class="bruecke">
-        <path d="M455 230h690v9H455z"/>
-        <path class="boegen" d="M520 274v-8a40 26 0 0 1 80 0v8-8a40 26 0 0 1 80 0v8-8a40 26 0 0 1 80 0v8-8a40 26 0 0 1 80 0v8-8a40 26 0 0 1 80 0v8-8a40 26 0 0 1 80 0v8-8a40 26 0 0 1 80 0v8"/>
+      <path class="s-metall" d="M1140 232h56v4h-56z"/>
+      <g transform="translate(1168 232)">
+        <g id="rakete" class="rakete">
+          <path class="flamme" d="M-9-4C-9 14-3 26 0 42 3 26 9 14 9-4z"/>
+          <path class="rot" d="M13-30 25 0 13-8zM-13-30-25 0-13-8zM-3-20h6V0h-6z"/>
+          <path class="s-wand" d="M0-78C11-64 15-46 13-6h-26C-15-46-11-64 0-78z"/>
+          <path class="rot" d="M0-78C6-70 10-62 12-52h-24C-10-62-6-70 0-78z"/>
+          <circle class="fenster" cy="-37" r="5.500"/>
+        </g>
       </g>
 
       <g class="boden">
-        <path d="M0 268C260 244 480 288 800 284S1320 252 1600 270V301H0z"/>
-        <path d="M30 280l26-84 26 84zM72 280l18-58 18 58zM1500 280l24-78 24 78zM1540 280l30-98 30 98z"/>
+        <path d="M0 270C260 250 480 288 800 284S1320 256 1600 272V301H0z"/>
+        <path d="M60 276l22-26 26-6 24 14 20 20zM1470 276l16-18 22-4 18 10 20 14z"/>
       </g>
     </svg>
     <div class="niederschlag" aria-hidden="true"></div>
@@ -83,9 +111,9 @@
 
   <main>
     <section class="zettel" aria-labelledby="todo-titel">
-      <h2 id="todo-titel">Heute noch</h2>
+      <h2 id="todo-titel">Missionsplan</h2>
       <ul id="todo-liste" class="todos"></ul>
-      <p id="todo-leer" class="leer">Nichts offen. Schön!</p>
+      <p id="todo-leer" class="leer">Nichts offen. Guten Flug!</p>
       <form id="todo-form" class="zeile">
         <label class="versteckt" for="todo-feld">Neue Aufgabe</label>
         <input id="todo-feld" type="text" placeholder="Was steht an?" maxlength="200" autocomplete="off" required>
@@ -93,18 +121,18 @@
       </form>
     </section>
 
-    <section class="bahnhof" aria-labelledby="links-titel">
-      <div class="bahnhof-kopf">
-        <h2 id="links-titel">Einsteigen, bitte</h2>
-        <button id="links-bearbeiten" class="textknopf" type="button" aria-expanded="false">Waggons ändern</button>
+    <section class="ziele" aria-labelledby="links-titel">
+      <div class="ziele-kopf">
+        <h2 id="links-titel">Reiseziele</h2>
+        <button id="links-bearbeiten" class="textknopf" type="button" aria-expanded="false">Ziele ändern</button>
       </div>
-      <ul id="links-liste" class="waggons"></ul>
+      <ul id="links-liste" class="planeten"></ul>
       <form id="link-form" class="link-form" hidden>
         <label class="versteckt" for="link-name">Name der Seite</label>
         <input id="link-name" type="text" placeholder="Name" maxlength="30" autocomplete="off" required>
         <label class="versteckt" for="link-adresse">Adresse der Seite</label>
         <input id="link-adresse" type="text" placeholder="Adresse, z. B. wikipedia.org" autocomplete="off" required>
-        <button type="submit">Anhängen</button>
+        <button type="submit">Hinzufügen</button>
         <p id="link-fehler" class="fehler" role="alert"></p>
       </form>
     </section>

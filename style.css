@@ -1,26 +1,23 @@
-/* Reiseplakat: flache Farben, vier Paletten. app.js setzt data-himmel und data-wetter am body. */
+/* Weltraumplakat: flache Farben, vier Paletten. app.js setzt data-himmel und data-wetter am body. */
 body[data-himmel="morgen"] {
-  --himmel: #f2b79f; --schein-1: #fbd9b4; --schein-2: #f6c8a7; --gestirn: #fff2cf;
-  --fern: #c98a93; --mittel: #86698a; --nah: #46496c; --boden: #262c49; --see: #e9b3a6;
-  --wolke: #fbdcc8; --schrift: #2b2440; --licht: #ffdf8e;
+  --himmel: #3b2a5e; --schein-1: #b75a73; --schein-2: #6f4078; --gestirn: #ffd9a0;
+  --fern: #7d4a78; --grat: #9b5c80; --mittel: #5a3466; --nah: #40284f; --boden: #211536; --nebel: #63437f;
 }
 body[data-himmel="tag"] {
-  --himmel: #8fcbd6; --schein-1: #bfe3de; --schein-2: #a6d7da; --gestirn: #fff4c2;
-  --fern: #6a9fb5; --mittel: #4c8a7c; --nah: #2c6656; --boden: #153f3a; --see: #b9e0e2;
-  --wolke: #eef7f3; --schrift: #0d2c34; --licht: #cfe6e4;
+  --himmel: #17406b; --schein-1: #2f6f95; --schein-2: #225683; --gestirn: #fff1b8;
+  --fern: #cf7f52; --grat: #e3a067; --mittel: #ab563f; --nah: #763a39; --boden: #35203b; --nebel: #2c5f8a;
 }
 body[data-himmel="abend"] {
-  --himmel: #34396b; --schein-1: #a8566a; --schein-2: #67497a; --gestirn: #f4924f;
-  --fern: #514677; --mittel: #37315c; --nah: #242145; --boden: #161630; --see: #8a5273;
-  --wolke: #6c5688; --schrift: #ffeed6; --licht: #ffc95e;
+  --himmel: #2a1f4d; --schein-1: #a8456a; --schein-2: #5c3170; --gestirn: #ff9d5c;
+  --fern: #6b3767; --grat: #8f476f; --mittel: #4a2856; --nah: #331e45; --boden: #1a112e; --nebel: #513078;
 }
 body[data-himmel="nacht"] {
-  --himmel: #101b38; --schein-1: #22335c; --schein-2: #182748; --gestirn: #f5edd0;
-  --fern: #22335b; --mittel: #182649; --nah: #101a36; --boden: #0a1124; --see: #2b4070;
-  --wolke: #26365f; --schrift: #f3ecd8; --licht: #ffc95e;
+  --himmel: #0b1026; --schein-1: #26305c; --schein-2: #151c3d; --gestirn: #f5edd0;
+  --fern: #2b2c5a; --grat: #3d3d73; --mittel: #1f2047; --nah: #161735; --boden: #0c0d22; --nebel: #2a2356;
 }
-
 :root {
+  --schrift: #f7eeda;
+  --licht: #ffcf6b;
   --plakat: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium", "Arial Narrow", sans-serif;
   --hand: "Segoe Print", "Bradley Hand", "Comic Neue", cursive;
   --papier: #f4ecd6;
@@ -70,17 +67,40 @@ body {
 body[data-himmel="nacht"] .sonne { display: none; }
 body:not([data-himmel="nacht"]) .mond { display: none; }
 
-.sterne { width: 100%; height: 75%; fill: var(--schrift); opacity: 0; }
+.sterne { width: 100%; height: 100%; fill: var(--schrift); opacity: 0.55; }
 body[data-himmel="nacht"] .sterne { opacity: 1; }
-body[data-himmel="abend"] .sterne { opacity: 0.45; }
+body[data-himmel="tag"] .sterne { opacity: 0.35; }
 .sterne .funkelt { animation: funkeln 4s ease-in-out infinite alternate; }
 
-.wolke { position: absolute; left: 0; width: 15rem; fill: var(--wolke); display: none; animation: ziehen 160s linear infinite; }
-.w1 { top: 12%; animation-delay: -95s; }
-.w2 { top: 30%; width: 10rem; animation-duration: 210s; animation-delay: -60s; }
-.w3 { top: 4%; width: 20rem; animation-duration: 190s; animation-delay: -150s; }
+/* Sternschnuppen kommen ab und zu von allein */
+.schnuppe {
+  position: absolute;
+  width: 9rem;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--schrift));
+  opacity: 0;
+  animation: schnuppe 23s linear infinite;
+}
+.s1 { top: 14%; left: 34%; animation-delay: -16s; }
+.s2 { top: 30%; left: 58%; animation-duration: 37s; animation-delay: -9s; }
+
+.nebelfleck {
+  position: absolute;
+  left: 0;
+  width: 26rem;
+  fill: none;
+  stroke: var(--nebel);
+  stroke-width: 14;
+  stroke-linecap: round;
+  display: none;
+  animation: ziehen 240s linear infinite;
+}
+.w1 { top: 8%; animation-delay: -150s; }
+.w2 { top: 34%; width: 18rem; animation-duration: 300s; animation-delay: -110s; }
+.w3 { top: 22%; width: 34rem; animation-duration: 280s; animation-delay: -30s; }
 body[data-wetter="wolkig"] .w2,
-body:not([data-wetter="klar"]):not([data-wetter="wolkig"]) .wolke { display: block; }
+body:not([data-wetter="klar"]):not([data-wetter="wolkig"]) .nebelfleck { display: block; }
 
 .landschaft {
   position: absolute;
@@ -88,45 +108,61 @@ body:not([data-wetter="klar"]):not([data-wetter="wolkig"]) .wolke { display: blo
   left: 50%;
   width: max(100%, 1000px);
   transform: translateX(-50%);
+  overflow: visible;
 }
+.p-hell { fill: #e0a45c; }
+.p-dunkel { fill: #c47a48; }
+.p-fleck { fill: #a8533a; }
+.p-schatten { fill: var(--himmel); opacity: 0.4; }
+.ring { fill: none; stroke: #f0d6a4; stroke-width: 11; }
 .fern { fill: var(--fern); }
-.schneekappe { fill: var(--wolke); }
+.grat { fill: var(--grat); }
 .mittel { fill: var(--mittel); }
-.see { fill: var(--see); }
-.glanz { stroke: var(--himmel); stroke-width: 3; stroke-linecap: round; }
 .nah { fill: var(--nah); }
+.krater { fill: var(--boden); opacity: 0.55; }
 .boden { fill: var(--boden); }
-.bruecke { fill: var(--nah); }
-.boegen { fill: none; stroke: var(--nah); stroke-width: 9; }
-.huette-wand { fill: #a5563d; }
-.huette-dach { fill: var(--boden); }
-.fenster, .z-fenster { fill: var(--licht); }
-.rauch circle { fill: var(--wolke); animation: rauchen 7s ease-out infinite; }
-.rauch circle:nth-child(2) { animation-delay: -2.3s; }
-.rauch circle:nth-child(3) { animation-delay: -4.6s; }
+.s-wand { fill: #efe6d2; }
+.s-band, .rot { fill: var(--rot); }
+.s-metall { fill: #9aa0b5; }
+.visier { fill: var(--tinte); }
+.fenster { fill: var(--licht); stroke: var(--tinte); stroke-width: 1.5; }
+.blinklicht { fill: #ff6a4d; animation: funkeln 1.6s steps(2, jump-none) infinite alternate; }
+.flamme { fill: var(--licht); opacity: 0; }
+.rakete.startet { animation: starten 24s linear; }
+.rakete.startet .flamme { animation: brennen 24s linear; }
 
-.zug { transform: translateX(-260px); }
-.zug.faehrt { animation: fahren 26s linear; }
-.z-rot { fill: var(--rot); }
-.z-gelb { fill: var(--gelb); }
-.z-gruen { fill: var(--gruen); }
-.z-blau { fill: var(--blau); }
+/* UFO und Meteorit: app.js schickt sie in zufälligen Abständen los */
+.gast { position: absolute; left: -16rem; }
+.ufo { top: 40%; width: 7rem; }
+.ufo-glas { fill: #9fdcd8; }
+.alien { fill: #7cc46a; }
+.ufo-bauch { fill: #6d738c; }
+.ufo-licht { fill: var(--licht); animation: funkeln 0.5s steps(2, jump-none) infinite alternate; }
+.ufo-licht:nth-of-type(odd) { animation-delay: -0.5s; }
+.ufo.unterwegs { animation: ufo 16s linear; }
+.meteorit { top: 0; width: 13rem; }
+.schweif-a { fill: #d9573f; }
+.schweif-b { fill: var(--licht); }
+.stein { fill: #8a6a5c; }
+.stein-krater { fill: #5f463e; }
+.meteorit.unterwegs { animation: meteorit 5s linear; }
 
+/* Dein Wetter als Weltraumwetter: Regen = Meteore, Schnee = Eiskristalle, Nebel = Sternennebel */
 body[data-wetter="regen"] .niederschlag,
 body[data-wetter="gewitter"] .niederschlag {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M20 10l-6 22M70 40l-6 22M104 4l-6 22M44 78l-6 22M94 88l-6 22' stroke='%23fff' stroke-opacity='.5' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
-  animation: regnen 0.9s linear infinite;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cg stroke='%23ffcf6b' stroke-width='2.500' stroke-linecap='round'%3E%3Cpath d='M70 40L30 80M230 20L200 50M330 130L280 180M130 170L104 196M210 250L160 300M60 290L36 314' stroke-opacity='.75'/%3E%3C/g%3E%3C/svg%3E");
+  animation: meteore 3.5s linear infinite;
 }
+body[data-wetter="gewitter"] .niederschlag { animation-duration: 1.8s; }
 body[data-wetter="schnee"] .niederschlag {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='%23fff' fill-opacity='.9'%3E%3Ccircle cx='20' cy='30' r='3'/%3E%3Ccircle cx='90' cy='14' r='2'/%3E%3Ccircle cx='130' cy='70' r='3.5'/%3E%3Ccircle cx='54' cy='96' r='2.5'/%3E%3Ccircle cx='108' cy='136' r='2'/%3E%3Ccircle cx='14' cy='140' r='3'/%3E%3C/g%3E%3C/svg%3E");
-  animation: schneien 14s linear infinite;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='%23dff4ff' fill-opacity='.85'%3E%3Cpath d='M30 34l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM140 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM188 104l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM84 122l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM40 186l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM150 178l3 7 7 3-7 3-3 7-3-7-7-3 7-3z'/%3E%3C/g%3E%3C/svg%3E");
+  animation: eis 22s linear infinite;
 }
 body[data-wetter="nebel"] .niederschlag {
-  top: 55%;
-  background: repeating-linear-gradient(var(--wolke) 0 1.6rem, transparent 1.6rem 4rem);
-  opacity: 0.35;
+  top: 50%;
+  background: repeating-linear-gradient(var(--nebel) 0 1.6rem, transparent 1.6rem 4rem);
+  opacity: 0.4;
 }
-
 .kopf {
   position: relative;
   max-width: 76rem;
@@ -150,7 +186,7 @@ body[data-wetter="nebel"] .niederschlag {
 .wetter { max-width: 20rem; padding-top: 0.25rem; }
 .wetter-temp { font-size: 3rem; font-weight: 700; font-stretch: 75%; line-height: 1.05; }
 
-/* ---------- Zettel und Waggons ---------- */
+/* ---------- Missionsplan und Reiseziele ---------- */
 main {
   flex: 1;
   width: 100%;
@@ -187,51 +223,59 @@ h2 { font-size: 1.4rem; font-weight: 700; line-height: 1.3; }
 .todos .erledigt span { text-decoration: line-through 2px var(--rot); }
 .leer { padding: 0.3rem 0; font: 1rem/1.6 var(--hand); }
 
-.bahnhof-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; }
-.waggons { display: flex; flex-wrap: wrap; gap: 1rem 0.7rem; margin-top: 0.75rem; }
-.waggons li {
-  position: relative;
-  flex: 0 1 11rem;
-  padding-bottom: 1.1rem;
-  border-bottom: 3px solid #8b8f9f;
-}
-/* Räder */
-.waggons li::before, .waggons li::after {
+.ziele-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; }
+.planeten { display: flex; flex-wrap: wrap; gap: 1.25rem 0; margin-top: 1rem; }
+.planeten li { position: relative; flex: 0 0 8.5rem; }
+/* gepunktete Umlaufbahn hinter den Planeten */
+.planeten li::before {
   content: "";
   position: absolute;
-  bottom: 0;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 50%;
-  background: radial-gradient(#d9d3c0 0 22%, #3b3f52 24%);
-  z-index: 1;
+  top: 3.4rem;
+  left: 0;
+  right: 0;
+  border-top: 3px dotted #8b8fb0;
 }
-.waggons li::before { left: 1.2rem; }
-.waggons li::after { right: 1.2rem; }
-.waggons a {
+.planeten a {
+  position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  min-height: 5rem;
-  padding: 0.5rem 1rem 0.75rem;
-  color: #fff;
-  background: var(--blau);
-  border-top: 0.45rem solid rgba(0, 0, 0, 0.28);
-  border-radius: 10px 10px 3px 3px;
-  font-size: 1.35rem;
+  gap: 0.6rem;
+  color: inherit;
+  font-size: 1.2rem;
   font-weight: 700;
-  font-stretch: 75%;
+  font-stretch: 85%;
   text-align: center;
   text-decoration: none;
   overflow-wrap: anywhere;
-  transition: transform 0.15s;
 }
-.waggons li:nth-child(4n+1) a { background: var(--rot); }
-.waggons li:nth-child(4n+2) a { background: var(--gelb); color: #2b1d00; }
-.waggons li:nth-child(4n+3) a { background: var(--gruen); }
-.waggons a:hover { transform: translateY(-4px); }
-.waggons .entfernen { position: absolute; top: -0.5rem; right: -0.4rem; z-index: 2; color: var(--tinte); background: var(--papier); border-radius: 50%; }
-
+.planet { position: relative; display: grid; place-items: center; width: 100%; height: 7rem; }
+.planet::before {
+  content: "";
+  width: var(--groesse);
+  height: var(--groesse);
+  border-radius: 50%;
+  background: linear-gradient(-14deg, var(--b) 0 18%, var(--a) 18% 40%, var(--b) 40% 52%, var(--a) 52% 76%, var(--b) 76%);
+  box-shadow: inset 0.8rem -0.3rem 0 rgba(12, 13, 34, 0.28);
+  transition: transform 0.25s;
+}
+.planeten a:hover .planet::before { transform: scale(1.1) rotate(14deg); }
+.planeten a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.planeten li:nth-child(4n+1) { --groesse: 6rem; --a: #d9573f; --b: #b93d2a; }
+.planeten li:nth-child(4n+2) { --groesse: 4.4rem; --a: #f2c65a; --b: #d99a2b; }
+.planeten li:nth-child(4n+3) { --groesse: 5.2rem; --a: #35a39a; --b: #1f7a76; }
+.planeten li:nth-child(4n) { --groesse: 6.6rem; --a: #4f86cf; --b: #2f5f9e; }
+.planeten li:nth-child(4n+2) .planet::after {
+  content: "";
+  position: absolute;
+  width: 7rem;
+  height: 1.7rem;
+  border: 0.3rem solid #f0d6a4;
+  border-radius: 50%;
+  transform: rotate(-16deg);
+  clip-path: polygon(0 45%, 18% 45%, 24% 60%, 76% 60%, 82% 45%, 100% 45%, 100% 100%, 0 100%);
+}
+.planeten .entfernen { position: absolute; top: 0; right: 0.5rem; color: var(--tinte); background: var(--papier); border-radius: 50%; }
 /* ---------- Eingaben ---------- */
 .zeile { display: flex; gap: 0.5rem; margin-top: 0.9rem; }
 input[type="text"] {
@@ -277,21 +321,47 @@ footer a { color: inherit; }
 .versteckt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (max-width: 760px) {
+  .landschaft { left: auto; right: 0; transform: none; } /* Raumstation und Rakete im Blick */
   main { grid-template-columns: minmax(0, 1fr); }
-  .waggons li { flex-basis: calc(50% - 0.35rem); }
+  .planeten li { flex-basis: 50%; }
   .link-form { grid-template-columns: 1fr; }
   .link-form button { justify-self: start; }
 }
 
 @keyframes funkeln { to { opacity: 0.25; } }
-@keyframes ziehen { from { transform: translateX(-22rem); } to { transform: translateX(110vw); } }
-@keyframes rauchen { from { transform: none; opacity: 0.9; } to { transform: translate(26px, -60px); opacity: 0; } }
-@keyframes fahren { from { transform: translateX(-260px); } to { transform: translateX(1640px); } }
-@keyframes regnen { to { background-position: -33px 120px; } }
-@keyframes schneien { to { background-position: 40px 160px; } }
-
+@keyframes ziehen { from { transform: translateX(-36rem); } to { transform: translateX(110vw); } }
+@keyframes ufo {
+  0% { transform: translate(0, 0) rotate(6deg); }
+  20% { transform: translate(28vw, -3rem) rotate(-4deg); }
+  38% { transform: translate(55vw, 1.5rem) rotate(5deg); }
+  46%, 58% { transform: translate(62vw, 0) rotate(0); }
+  52% { transform: translate(62vw, -0.8rem) rotate(-5deg); }
+  70% { transform: translate(78vw, -4rem) rotate(8deg); }
+  100% { transform: translate(calc(100vw + 26rem), -9rem) rotate(10deg); }
+}
+@keyframes meteorit {
+  from { transform: translate(18vw, -14rem) rotate(28deg); }
+  to { transform: translate(calc(18vw + 76rem), 26.5rem) rotate(28deg); }
+}
+@keyframes schnuppe {
+  0%, 95% { opacity: 0; transform: rotate(24deg) translateX(-14rem); }
+  96% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(24deg) translateX(26rem); }
+}
+@keyframes starten {
+  0% { transform: none; }
+  4%, 8% { transform: translateX(1px); }
+  6%, 10% { transform: translateX(-1px); }
+  12% { transform: none; animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
+  45% { transform: translateY(-900px); opacity: 1; }
+  46%, 88% { transform: translateY(-900px); opacity: 0; }
+  89% { transform: none; opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes brennen { 0%, 3% { opacity: 0; } 5%, 45% { opacity: 1; } 46%, 100% { opacity: 0; } }
+@keyframes meteore { to { background-position: -360px 360px; } }
+@keyframes eis { to { background-position: -220px 220px; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .w1 { left: 58%; } .w2 { left: 40%; } .w3 { left: 72%; }
-  .zug { transform: translateX(560px); }
 }

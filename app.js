@@ -66,24 +66,31 @@ function landschaftZeichnen(datum) {
   document.body.dataset.himmel = himmel(min);
 
   const tag = (min - sonne.auf) / (sonne.unter - sonne.auf);
-  platzieren("sonne", 10 + 75 * Math.min(1.05, Math.max(-0.05, tag)), 66 - 46 * Math.sin(Math.PI * Math.min(1.1, Math.max(-0.1, tag))));
+  platzieren("sonne", 55 + 33 * Math.min(1.05, Math.max(-0.05, tag)), 62 - 14 * Math.sin(Math.PI * Math.min(1.1, Math.max(-0.1, tag))));
 
   const nachtLaenge = 1440 - (sonne.unter - sonne.auf);
   const nacht = ((min - sonne.unter + 1440) % 1440) / nachtLaenge;
-  platzieren("mond", 52 + 32 * Math.min(1, nacht), 44 - 14 * Math.sin(Math.PI * Math.min(1, nacht)));
+  platzieren("mond", 55 + 33 * Math.min(1, nacht), 52 - 8 * Math.sin(Math.PI * Math.min(1, nacht)));
   mondZeichnen(datum);
 }
 
-function zugFahren() {
-  const zug = $("zug");
-  zug.classList.remove("faehrt");
-  zug.getBoundingClientRect(); // Animation neu starten
-  zug.classList.add("faehrt");
+function abspielen(id, klasse) {
+  const element = $(id);
+  element.classList.remove(klasse);
+  element.getBoundingClientRect(); // Animation neu starten
+  element.classList.add(klasse);
 }
 
+// Alle 40 bis 100 Sekunden schaut ein UFO oder ein Meteorit vorbei.
+let naechsterGast = "ufo";
+function gastSchicken() {
+  abspielen(naechsterGast, "unterwegs");
+  naechsterGast = Math.random() < 0.5 ? "ufo" : "meteorit";
+  setTimeout(gastSchicken, (40 + Math.random() * 60) * 1000);
+}
 function sterneStreuen() {
   const ns = "http://www.w3.org/2000/svg";
-  for (let i = 0; i < 80; i++) {
+  for (let i = 0; i < 130; i++) {
     const stern = document.createElementNS(ns, "circle");
     stern.setAttribute("cx", Math.random() * 100 + "%");
     stern.setAttribute("cy", Math.random() * 100 + "%");
@@ -100,8 +107,8 @@ function uhrStellen() {
   const jetzt = new Date();
   const min = minuten(jetzt);
   if (min === letzteMinute) return;
-  // Der Zug kommt beim Öffnen der Seite und zu jeder Viertelstunde.
-  if (letzteMinute === -1 || min % 15 === 0) zugFahren();
+  // Die Rakete startet beim Öffnen der Seite und zu jeder Viertelstunde.
+  if (letzteMinute === -1 || min % 15 === 0) abspielen("rakete", "startet");
   letzteMinute = min;
 
   $("gruss").textContent = gruss(jetzt.getHours());
@@ -257,7 +264,9 @@ function linksZeigen() {
     const kachel = document.createElement("li");
     const link = document.createElement("a");
     link.href = eintrag.adresse;
-    link.textContent = eintrag.name;
+    const planet = document.createElement("span");
+    planet.className = "planet";
+    link.append(planet, eintrag.name);
     kachel.append(link);
     if (bearbeiten) {
       kachel.append(entfernenKnopf(`${eintrag.name} entfernen`, () => {
@@ -269,7 +278,7 @@ function linksZeigen() {
     return kachel;
   }));
   $("link-form").hidden = !bearbeiten;
-  $("links-bearbeiten").textContent = bearbeiten ? "Fertig" : "Waggons ändern";
+  $("links-bearbeiten").textContent = bearbeiten ? "Fertig" : "Ziele ändern";
   $("links-bearbeiten").setAttribute("aria-expanded", String(bearbeiten));
 }
 
@@ -308,6 +317,7 @@ $("link-form").addEventListener("submit", (ereignis) => {
 sterneStreuen();
 uhrStellen();
 setInterval(uhrStellen, 1000);
+setTimeout(gastSchicken, 15000);
 todosZeigen();
 linksZeigen();
 wetterZeigen();
